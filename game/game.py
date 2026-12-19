@@ -10,9 +10,8 @@ class GameState:
     def __init__(self, player="Player", difficulty="normal", speed=10, attempts=3):
         self.player = player
         self.difficulty = difficulty
-        self.speed = speed  # НЕ связано с реальной скоростью игры
+        self.speed = speed
         self.initial_attempts = attempts
-        # добавить проверку значений настроек
         self.reset()
 
     def reset(self):
@@ -22,7 +21,6 @@ class GameState:
         self.paused = False
         self.game_over = False
         self.food = Food.random_food(set(self.snake.body), GRID_WIDTH, GRID_HEIGHT)
-        # обработать ситуацию, когда свободных клеток нет
 
     def change_direction(self, direction):
         if not self.game_over:
@@ -60,7 +58,6 @@ class GameState:
             self.game_over = True
         else:
             self.snake.reset()
-            # ВРЕМЕННО счет остается прежним после потери попытки
             self.food = Food.random_food(
                 set(self.snake.body), GRID_WIDTH, GRID_HEIGHT
             )
