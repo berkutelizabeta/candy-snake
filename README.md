@@ -11,3 +11,20 @@ Candy Snake - классическая игра «Змейка» на Python.
 - Столкновения со стенами и собственным телом.
 - Возможность поставить игру на паузу.
 - Перезапуск игры после окончания.
+## Установка и запуск
+Требуется Python 3.10 или новее.
+
+```bash
+python -m venv .venv
+# Windows:
+.venv\Scripts\activate
+# macOS/Linux:
+source .venv/bin/activate
+pip install -r requirements.txt
+python main.py
+```
+## Управление
+- Стрелки или WASD — движение.
+- Space - пауза.
+- Enter - новая игра после Game Over.
+- Esc - выход.
