@@ -15,5 +15,13 @@ class Snake:
         return self.body[0] #первый эл тела
     def change_direction(self, direction): #метод, кот принимает направление движения
         self.next_direction = direction
+    def move(self):
+        self.direction = self.next_direction
+        x, y = self.head
+        dx, dy = self.direction #направление движения
+        new_head = (x + dx, y + dy)
+        self.body.appendleft(new_head)
+        self.body.pop() #удаляет последний эл (хвост)
+        return new_head
 GRID_CENTER_X = 14 #нач точка
 GRID_CENTER_Y = 10
