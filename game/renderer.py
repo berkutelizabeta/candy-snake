@@ -15,7 +15,7 @@ class Renderer:
     def __init__(self, screen):
         self.screen = screen
         self.title_font = pygame.font.SysFont("arial", 42, bold=True)
-        self.heading_font = pygame.font.SysFont("arial", 27)  # пока не используется
+        self.heading_font = pygame.font.SysFont("arial", 27, bold=True)
         self.font = pygame.font.SysFont("arial", 21)
         self.small_font = pygame.font.SysFont("arial", 16)
 
@@ -32,8 +32,8 @@ class Renderer:
             self.font, DARK, (WINDOW_WIDTH // 2, 88)
         )
         self._draw_board()
+        self._draw_food(state)
         self._draw_snake(state)
-        self._draw_food(state)  # порядок слоев еще нужно проверить
 
         self._text(
             "Move: arrows / WASD     Pause: SPACE     Exit: ESC",
@@ -77,7 +77,6 @@ class Renderer:
             color = MINT_DARK if index == 0 else MINT
             pygame.draw.rect(self.screen, color, rect, border_radius=8)
             if index == 0:
-                # глаза позволяют лучше различать голову змейки без использования внешних графических ресурсов
                 eye_y = rect.y + 7
                 pygame.draw.circle(self.screen, WHITE, (rect.x + 7, eye_y), 3)
                 pygame.draw.circle(self.screen, WHITE, (rect.right - 7, eye_y), 3)
@@ -98,9 +97,16 @@ class Renderer:
                  (center[0], center[1] - 13),
                  (center[0] + 5, center[1] - 7)]
             )
+        elif state.food.kind == "donut":
+            pygame.draw.circle(self.screen, color, center, 10)
+            pygame.draw.circle(self.screen, BOARD_COLOR, center, 4)
         else:
-            # ВРЕМЕННО пончик и остальные предметы пока похожи
             pygame.draw.circle(self.screen, LAVENDER, center, 8)
+            pygame.draw.line(
+                self.screen, CHOCOLATE,
+                (center[0] + 5, center[1] + 5),
+                (center[0] + 10, center[1] + 12), 3
+            )
 
     def _overlay(self, title, subtitle):
         shade = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
