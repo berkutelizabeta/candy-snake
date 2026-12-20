@@ -14,7 +14,7 @@ class Renderer:
 
     def __init__(self, screen):
         self.screen = screen
-        self.title_font = pygame.font.SysFont("arial", 42, bold=True)
+        self.title_font = pygame.font.SysFont("arial", 35, bold=True)
         self.heading_font = pygame.font.SysFont("arial", 27, bold=True)
         self.font = pygame.font.SysFont("arial", 21)
         self.small_font = pygame.font.SysFont("arial", 16)
@@ -29,7 +29,7 @@ class Renderer:
         self._text(
             f"Player: {state.player}     Score: {state.score}     "
             f"Lives: {state.attempts}",
-            self.font, DARK, (WINDOW_WIDTH // 2, 88)
+            self.font, WHITE, (WINDOW_WIDTH // 2, 88)
         )
         self._draw_board()
         self._draw_food(state)
