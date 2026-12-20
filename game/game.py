@@ -33,7 +33,7 @@ class GameState:
 
         new_head = self.snake.move()
         x, y = new_head
-        hit_wall = x < 0 or y < 0 or x >= GRID_WIDTH or y >= GRID_HEIGHT
+        hit_wall = x < 0 or y < 0 or x > GRID_WIDTH or y > GRID_HEIGHT
         # при обычном движении метод Snake.move() уже удалил хвост змейки
         # поэтому при проверке столкновения учитывается каждый сегмент тела после головы
         hit_self = new_head in list(self.snake.body)[1:]
