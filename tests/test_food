@@ -1,0 +1,13 @@
+import unittest
+from game.food import Food
+class TestFood(unittest.TestCase):
+
+    def test_food_creation(self):
+        food = Food((1, 1), "strawberry")
+
+        self.assertEqual(food.position, (1, 1))
+        self.assertEqual(food.kind, "strawberry")
+
+
+if __name__ == "__main__":
+    unittest.main()
