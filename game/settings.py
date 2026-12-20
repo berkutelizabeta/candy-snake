@@ -23,3 +23,14 @@ STRAWBERRY = (238, 91, 112)
 CHOCOLATE = (125, 78, 64)
 WHITE = (255, 255, 255)
 YELLOW = (255, 211, 112)
+DIFFICULTIES = {
+    "easy": {"speed": 7},
+    "normal": {"speed": 10},
+    "hard": {"speed": 14},
+}
+
+FOOD_TYPES = {
+    "strawberry": {"points": 10, "color": STRAWBERRY, "symbol": "♥"},
+    "donut": {"points": 20, "color": YELLOW, "symbol": "●"},
+    "lollipop": {"points": 30, "color": LAVENDER, "symbol": "★"},
+}
