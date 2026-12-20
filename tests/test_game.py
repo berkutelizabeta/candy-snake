@@ -10,7 +10,6 @@ class TestGameState(unittest.TestCase):
         self.assertEqual(game.attempts, 2)
         self.assertEqual(game.score, 0)
         self.assertFalse(game.game_over)
-        # пока не проверяются начальное положение змейки и еда
 
     def test_wall_collision_uses_attempt(self):
         game = GameState(attempts=2)
@@ -31,8 +30,6 @@ class TestGameState(unittest.TestCase):
         game.update()
         self.assertTrue(game.game_over)
         self.assertEqual(game.attempts, 0)
-
-    # добавить тесты на подбор еды, рост змейки и сброс игры
 
     def test_pause_prevents_update(self):
         game = GameState()
