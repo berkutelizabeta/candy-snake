@@ -1,4 +1,4 @@
-"""Food spawning and scoring."""
+""" Подсчета очков."""
 import random
 
 from game.settings import FOOD_TYPES
