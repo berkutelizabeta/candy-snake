@@ -5,7 +5,7 @@ from game.settings import FOOD_TYPES
 
 
 class Food:
-    """A collectible item placed on an unoccupied grid cell."""
+    """Предмет-коллекционный, размещённый на незанятой ячейке сетки»"""
 
     def __init__(self, position, kind="strawberry"):
         if kind not in FOOD_TYPES:
