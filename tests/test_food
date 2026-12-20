@@ -1,13 +1,24 @@
 import unittest
+
 from game.food import Food
+
+
 class TestFood(unittest.TestCase):
+    def test_food_points(self):
+        self.assertEqual(Food((1, 1), "strawberry").points, 10)
+        self.assertEqual(Food((1, 1), "donut").points, 20)
+        self.assertEqual(Food((1, 1), "lollipop").points, 30)
 
-    def test_food_creation(self):
-        food = Food((1, 1), "strawberry")
+    def test_food_spawns_on_free_cell(self):
+        food = Food.random_food({(0, 0)}, 2, 2)
+        self.assertIsNotNone(food)
+        self.assertNotEqual(food.position, (0, 0))
 
-        self.assertEqual(food.position, (1, 1))
-        self.assertEqual(food.kind, "strawberry")
+    def test_full_board_has_no_food(self):
+        food = Food.random_food({(0, 0), (0, 1), (1, 0), (1, 1)}, 2, 2)
+        self.assertIsNone(food)
 
 
 if __name__ == "__main__":
     unittest.main()
+
