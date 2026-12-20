@@ -16,7 +16,7 @@ class Food:
         
     @classmethod
     def random_food(cls, occupied, width, height, rng=None):
-        """Create food at a free position, or return None if the board is full."""
+        """Добавляем еду в свободное место или не добавлям, если заполнено."""
         rng = rng or random
         free = [
             (x, y)
